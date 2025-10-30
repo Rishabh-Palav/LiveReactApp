@@ -1,22 +1,48 @@
-import logo from './logo.svg';
+import React, { useEffect, useState } from 'react';
 import './App.css';
 
 function App() {
+  const [weather, setWeather] = useState([]);
+
+  useEffect(() => {
+    fetch('https://localhost:7144/weatherforecast')
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then(data => setWeather(data))
+      .catch(error => console.error('Error fetching data:', error));
+  }, []);
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1 className="title">🌦 Weather Forecast</h1>
+
+        {weather.length > 0 ? (
+          <table className="weather-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Temperature (°C)</th>
+                <th>Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              {weather.map((item, index) => (
+                <tr key={index}>
+                  <td>{item.date}</td>
+                  <td>{item.temperatureC}</td>
+                  <td>{item.summary}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="loading">Loading weather data...</p>
+        )}
       </header>
     </div>
   );
