@@ -5,7 +5,7 @@ function App() {
   const [weather, setWeather] = useState([]);
 
   useEffect(() => {
-    fetch('https://localhost:7144/weatherforecast')
+    fetch('https://livewebapp-lsvf.onrender.com/WeatherForecast')
       .then(response => {
         if (!response.ok) {
           throw new Error('Network response was not ok');
